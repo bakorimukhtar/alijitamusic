@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Jita – Official Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Josefin+Sans:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #0a0908;
+      --deep: #111009;
+      --gold: #c9a84c;
+      --gold-dim: rgba(201,168,76,0.55);
+      --warm: #c4beb4;
+      --warm-dim: rgba(196,190,180,0.65);
+      --white: #f5f0e8;
+      --overlay: rgba(10,9,8,0.85);
+      --card-bg: rgba(26,24,18,0.4);
+      --border-color: rgba(196,190,180,0.08);
+      --gold-border: rgba(201,168,76,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--warm);
+      font-family: 'Josefin Sans', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── CUSTOM CURSOR ── */
+    #cursor {
+      position: fixed;
+      width: 14px; height: 14px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+      mix-blend-mode: difference;
+    }
+    #cursor-ring {
+      position: fixed;
+      width: 40px; height: 40px;
+      border: 1px solid var(--gold-dim);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%,-50%);
+      transition: transform 0.18s ease, width 0.3s, height 0.3s, opacity 0.3s;
+    }
+    body:hover #cursor-ring { opacity: 1; }
+
+    /* Disable Custom Cursor on Touch Viewports & Small Screens */
+    @media (hover: none) or (max-width: 1024px) {
+      body { cursor: auto; }
+      #cursor, #cursor-ring { display: none !important; }
+    }
+
+    /* ── PAGES ── */
+    .page {
+      position: fixed;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 100px 48px 60px;
+    }
+    .page.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* ── NOISE GRAIN ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9990;
+      opacity: 0.35;
+    }
+
+    /* ══════════════════════════════
+       HOME PAGE
+    ══════════════════════════════ */
+    #home {
+      background: var(--black);
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+    }
+
+    /* ── GLOBAL HEADER ── */
+    .global-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 48px;
+      z-index: 400;
+      background: linear-gradient(to bottom, rgba(10,9,8,0.7) 0%, transparent 100%);
+      pointer-events: none;
+    }
+    .global-header * {
+      pointer-events: auto;
+    }
+    .global-header.inner-page .logo-small {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-15px);
+    }
+    .logo-small {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.3s, opacity 0.3s, transform 0.3s;
+    }
+    .logo-small:hover {
+      color: var(--gold);
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .social-icons {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+    .social-icons a {
+      color: var(--warm-dim);
+      font-size: 1rem;
+      text-decoration: none;
+      transition: color 0.3s, transform 0.3s;
+    }
+    .social-icons a:hover { color: var(--gold); transform: scale(1.2); }
+
+    .nav-toggle-btn {
+      background: transparent;
+      border: 1px solid rgba(196,190,180,0.3);
+      color: var(--white);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      cursor: none;
+      transition: background 0.35s, color 0.35s, border-color 0.35s, transform 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-toggle-btn:hover {
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--gold);
+      transform: scale(1.05);
+    }
+
+    /* ── BACKGROUND SLIDESHOW ── */
+    .hero-slideshow {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .hero-slideshow::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(10,9,8,0.2) 0%, rgba(10,9,8,0.85) 90%),
+                  linear-gradient(to bottom, rgba(10,9,8,0.5) 0%, rgba(10,9,8,0.9) 100%);
+      z-index: 2;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out, transform 8s ease-out;
+      transform: scale(1.05);
+      z-index: 1;
+    }
+    .slide.active {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 2;
+    }
+
+    /* hero center */
+    .hero-center {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 48px;
+      width: 100%;
+      z-index: 10;
+    }
+
+    .hero-title-wrap {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .hero-title-wrap.visible {
+      animation: heroReveal 1.2s cubic-bezier(0.22,1,0.36,1) 0.3s forwards;
+    }
+    @keyframes heroReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-name {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(3.2rem, 5.5vw, 6rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      background: linear-gradient(135deg, #e8e0d0 0%, #c9a84c 35%, #f0eae0 60%, #9a8a6a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      filter: drop-shadow(0 0 40px rgba(201,168,76,0.15));
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+      letter-spacing: 0.35em;
+      color: var(--warm-dim);
+      margin-top: 18px;
+      text-transform: uppercase;
+    }
+
+    /* bottom bar */
+    .bottombar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 28px 48px;
+      z-index: 100;
+    }
+    .copyright {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--warm-dim);
+      text-transform: uppercase;
+      line-height: 1.7;
+    }
+    .explore-btn {
+      border: 1px solid rgba(196,190,180,0.3);
+      background: transparent;
+      color: var(--warm-dim);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 18px 36px;
+      cursor: none;
+      transition: background 0.35s, color 0.35s, border-color 0.35s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .explore-btn:hover {
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--gold);
+    }
+
+    /* ── MENU OVERLAY ── */
+    #menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,9,8,0.95);
+      z-index: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+      backdrop-filter: blur(10px);
+    }
+    #menu-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .menu-close {
+      position: absolute;
+      top: 36px; right: 48px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--warm-dim);
+      cursor: none;
+      background: none;
+      border: none;
+      transition: color 0.3s;
+    }
+    .menu-close:hover { color: var(--gold); }
+
+    .menu-nav {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+    .menu-nav a {
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(196,190,180,0.5);
+      text-decoration: none;
+      padding: 12px 40px;
+      border: 1px solid rgba(196,190,180,0.1);
+      width: 320px;
+      text-align: center;
+      margin: 0;
+      transition: background 0.3s, color 0.3s, border-color 0.3s;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    #menu-overlay.open .menu-nav a {
+      animation: menuItemIn 0.45s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    #menu-overlay.open .menu-nav a:nth-child(1) { animation-delay: 0.05s; }
+    #menu-overlay.open .menu-nav a:nth-child(2) { animation-delay: 0.1s; }
+    #menu-overlay.open .menu-nav a:nth-child(3) { animation-delay: 0.15s; }
+    #menu-overlay.open .menu-nav a:nth-child(4) { animation-delay: 0.2s; }
+    @keyframes menuItemIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .menu-nav a:hover {
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--gold);
+    }
+
+    .menu-social {
+      display: flex;
+      gap: 28px;
+      margin-top: 52px;
+      opacity: 0;
+    }
+    #menu-overlay.open .menu-social {
+      animation: menuItemIn 0.45s 0.35s forwards;
+    }
+    .menu-social a {
+      color: #828282;
+      font-size: 2.2rem;
+      transition: color 0.3s;
+    }
+    .menu-social a:hover { color: var(--gold); }
+
+    /* ══════════════════════════════
+       ABOUT PAGE
+    ══════════════════════════════ */
+    #about {
+      background: var(--black);
+      min-height: 100vh;
+      padding: 100px 48px 60px;
+    }
+    .page-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .page-header h2 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      background: linear-gradient(135deg, #e8e0d0, #c9a84c 50%, #9a8a6a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 0.1em;
+    }
+    .page-header p {
+      color: var(--warm-dim);
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.8fr;
+      gap: 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .about-sidebar {
+      position: sticky;
+      top: 100px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      z-index: 10;
+    }
+    .profile-card {
+      background: var(--card-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .profile-img-wrap {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 24px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 20px rgba(201,168,76,0.2);
+    }
+    .profile-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .profile-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--white);
+      margin-bottom: 6px;
+      letter-spacing: 0.05em;
+    }
+    .profile-card p {
+      font-size: 0.72rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 24px;
+    }
+    .profile-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+      border-top: 1px solid rgba(196,190,180,0.1);
+      padding-top: 20px;
+    }
+    .profile-meta-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      line-height: 1.4;
+    }
+    .profile-meta-label {
+      color: var(--warm-dim);
+      text-transform: uppercase;
+    }
+    .profile-meta-value {
+      color: var(--white);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .about-content {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+    .about-section {
+      background: rgba(26,24,18,0.25);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 40px;
+      transition: border-color 0.4s, background 0.4s;
+    }
+    .about-section:hover {
+      border-color: rgba(201,168,76,0.25);
+      background: rgba(26,24,18,0.35);
+    }
+    .about-section h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.7rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .about-section h3::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(201,168,76,0.35), transparent);
+    }
+    .about-section p {
+      font-size: 0.9rem;
+      line-height: 1.85;
+      color: var(--warm);
+      margin-bottom: 20px;
+      text-align: justify;
+      letter-spacing: 0.01em;
+    }
+    .about-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bio-quote {
+      border-left: 2px solid var(--gold);
+      padding-left: 24px;
+      margin: 28px 0;
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--white);
+      line-height: 1.7;
+    }
+
+    .bio-inline-image-row {
+      display: flex;
+      gap: 28px;
+      margin: 32px 0;
+      align-items: center;
+    }
+    .bio-inline-image-row.reverse {
+      flex-direction: row-reverse;
+    }
+    .bio-inline-img {
+      flex: 0.9;
+      aspect-ratio: 4/3;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+      border: 1px solid var(--gold-border);
+      background: #151410;
+    }
+    .bio-inline-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .bio-inline-text {
+      flex: 1.1;
+    }
+
+    .about-collage-section {
+      margin-top: 20px;
+    }
+    .collage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 240px;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .collage-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s;
+      background: #151410;
+      cursor: none;
+    }
+    .collage-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      display: block;
+    }
+    .collage-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,9,8,0.9) 0%, rgba(10,9,8,0.2) 60%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 2;
+    }
+    .collage-item-overlay span {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .collage-item-overlay h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+    }
+    .collage-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.7), 0 0 15px rgba(201,168,76,0.2);
+      border-color: var(--gold-dim);
+    }
+    .collage-item:hover img {
+      transform: scale(1.06);
+    }
+    .collage-item:hover .collage-item-overlay {
+      opacity: 1;
+    }
+
+    .c-span-2 { grid-column: span 2; }
+    .r-span-2 { grid-row: span 2; }
+
+    /* ── MUSIC PAGE ── */
+    #music {
+      background: var(--black);
+      min-height: 100vh;
+      padding: 100px 48px 60px;
+    }
+
+    .streaming-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .stream-card {
+      border: 1px solid rgba(196,190,180,0.12);
+      padding: 32px 28px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--warm-dim);
+      transition: border-color 0.35s, background 0.35s, color 0.35s, transform 0.35s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      cursor: none;
+    }
+    .stream-card:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.06);
+      color: var(--gold);
+      transform: translateY(-4px);
+    }
+    .stream-card i { font-size: 2.4rem; }
+    .stream-card span {
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .discography-section {
+      max-width: 900px;
+      margin: 60px auto 0;
+    }
+    .discography-section h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--gold-dim);
+      letter-spacing: 0.1em;
+      margin-bottom: 28px;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      padding-bottom: 12px;
+    }
+    .album-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .album-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 80px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(196,190,180,0.07);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--warm-dim);
+      transition: color 0.3s;
+    }
+    .album-row:hover { color: var(--warm); }
+    .album-row .album-name { font-weight: 700; }
+    .album-row .album-year { color: var(--gold-dim); }
+
+    /* ── CONTACT PAGE ── */
+    #contact {
+      background: var(--black);
+      min-height: 100vh;
+      padding: 120px 48px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #contact::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('images/ali jita performing.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: blur(12px) brightness(0.25);
+      z-index: 1;
+      transform: scale(1.05);
+    }
+    #contact > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-wrap {
+      max-width: 560px;
+      width: 100%;
+      background: rgba(26,24,18,0.55);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 16px;
+      padding: 40px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+    }
+    .contact-intro {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--warm);
+      letter-spacing: 0.08em;
+      line-height: 1.8;
+      margin-bottom: 36px;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 28px;
+      position: relative;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.58rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(196,190,180,0.25);
+      color: var(--white);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      padding: 10px 0;
+      outline: none;
+      transition: border-color 0.3s;
+      -webkit-appearance: none;
+      cursor: none;
+    }
+    .form-group select option { background: #1a1812; color: var(--white); }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-bottom-color: var(--gold);
+    }
+    .form-group textarea { resize: none; height: 100px; }
+
+    .form-submit {
+      width: 100%;
+      background: transparent;
+      border: 1px solid rgba(196,190,180,0.3);
+      color: var(--white);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 20px;
+      cursor: none;
+      transition: background 0.35s, color 0.35s, border-color 0.35s;
+      margin-top: 12px;
+    }
+    .form-submit:hover {
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--gold);
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 40px 0;
+    }
+    .form-success i { font-size: 2.5rem; color: var(--gold); margin-bottom: 16px; display: block; }
+    .form-success p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--white);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── NAV BACK BUTTON ── */
+    .back-btn {
+      position: absolute;
+      top: 28px; left: 48px;
+      align-self: flex-start; /* Fix absolute child in flex container centering issue */
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      cursor: none;
+      background: none;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: color 0.3s, transform 0.3s;
+      z-index: 110;
+    }
+    .back-btn:hover { color: var(--gold); transform: translateX(-4px); }
+    .back-btn i { font-size: 1.1rem; }
+
+    /* ══════════════════════════════
+       RESPONSIVE & MEDIA QUERIES
+    ══════════════════════════════ */
+    @media (max-width: 1024px) {
+      .global-header {
+        padding: 24px 32px;
+      }
+      .global-header .social-icons {
+        display: none; /* Hide social icons in header on smaller screens */
+      }
+      .back-btn { left: 32px; top: 28px; }
+      
+      .hero-center {
+        padding: 80px 32px;
+      }
+      .hero-title-wrap {
+        padding: 0 16px;
+      }
+      
+      .menu-nav a { width: 280px; font-size: 1.3rem; }
+      .menu-close { right: 32px; top: 28px; }
+
+      /* About Page Grid Stack */
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .about-sidebar {
+        position: static;
+        top: auto;
+      }
+      .profile-card {
+        max-width: 450px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .collage-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 200px;
+      }
+      .c-span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .global-header { padding: 20px 24px; }
+      .back-btn { left: 24px; top: 96px; } /* Shift back-btn down on mobile to clear header! */
+      .menu-close { right: 24px; top: 24px; }
+      
+      #about, #music, #contact { padding: 160px 24px 60px; } /* Increase top padding on inner pages for header clearance */
+      .menu-nav a { width: 240px; font-size: 1.1rem; }
+      
+      .hero-subtitle {
+        letter-spacing: 0.22em;
+        font-size: 0.8rem;
+        margin-top: 12px;
+      }
+
+      .about-section {
+        padding: 28px 20px;
+      }
+      .bio-inline-image-row, .bio-inline-image-row.reverse {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+      }
+      .bio-inline-img {
+        aspect-ratio: 16/10;
+        width: 100%;
+        flex: none;
+      }
+      .bio-inline-text {
+        flex: none;
+      }
+      .bio-quote {
+        padding-left: 16px;
+        font-size: 1.1rem;
+        margin: 20px 0;
+      }
+      
+      .collage-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 220px;
+      }
+      .c-span-2 {
+        grid-column: span 1;
+      }
+
+      .album-row {
+        grid-template-columns: 1.6fr 1fr 60px;
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+      }
+      .stream-card {
+        padding: 24px 16px;
+      }
+      .social-icons { gap: 14px; }
+      .social-icons a { font-size: 0.85rem; }
+      
+      .contact-wrap {
+        padding: 24px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Global Header -->
+<header class="global-header">
+  <a class="logo-small" href="#" onclick="navigate('home')">Ali Jita</a>
+  <div class="header-right">
+    <div class="social-icons">
+      <a href="https://www.boomplaymusic.com/share/music/artists/11217" target="_blank" title="Boomplay"><i class="fas fa-music"></i></a>
+      <a href="https://youtube.com/@alijita" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+      <a href="https://open.spotify.com/search/Ali%20Jita" target="_blank" title="Spotify"><i class="fab fa-spotify"></i></a>
+      <a href="https://music.apple.com/search?term=ali+jita" target="_blank" title="Apple Music"><i class="fab fa-apple"></i></a>
+      <a href="https://audiomack.com/ali-jita" target="_blank" title="Audiomack"><i class="fas fa-headphones"></i></a>
+    </div>
+    <button class="nav-toggle-btn" onclick="openMenu()">
+      <i class="fas fa-bars"></i> &nbsp; MENU
+    </button>
+  </div>
+</header>
+
+<!-- ── MENU OVERLAY ── -->
+<div id="menu-overlay">
+  <button class="menu-close" onclick="closeMenu()">✕ &nbsp; CLOSE</button>
+  <nav class="menu-nav">
+    <a href="#" onclick="navigate('home'); closeMenu()">Home</a>
+    <a href="#" onclick="navigate('about'); closeMenu()">About</a>
+    <a href="#" onclick="navigate('music'); closeMenu()">Music</a>
+    <a href="#" onclick="navigate('contact'); closeMenu()">Contact</a>
+  </nav>
+  <div class="menu-social">
+    <a href="https://www.boomplaymusic.com/share/music/artists/11217" target="_blank" title="Boomplay"><i class="fas fa-music"></i></a>
+    <a href="https://youtube.com/@alijita" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+    <a href="https://open.spotify.com/search/Ali%20Jita" target="_blank" title="Spotify"><i class="fab fa-spotify"></i></a>
+    <a href="https://music.apple.com/search?term=ali+jita" target="_blank" title="Apple Music"><i class="fab fa-apple"></i></a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     HOME PAGE
+══════════════════════════════ -->
+<section id="home" class="page active">
+
+  <!-- Slideshow Background -->
+  <div class="hero-slideshow">
+    <div class="slide active" style="background-image: url('images/portrait.jpg')"></div>
+    <div class="slide" style="background-image: url('images/ali jita performing.jpg')"></div>
+    <div class="slide" style="background-image: url('images/ali jita performing 2.jpg')"></div>
+    <div class="slide" style="background-image: url('images/ali jita siting on set.jpg')"></div>
+    <div class="slide" style="background-image: url('images/ali jita with jacket.jpg')"></div>
+  </div>
+
+  <div class="hero-center">
+    <div class="hero-title-wrap" id="hero-title">
+      <h1 class="hero-name">Ali Jita</h1>
+      <p class="hero-subtitle">The Voice of Arewa &nbsp;·&nbsp; Ingausa Music</p>
+    </div>
+  </div>
+
+  <div class="bottombar">
+    <div class="copyright">
+      Copyright © 2026<br />
+      — Ali Jita Music
+    </div>
+    <a href="#" class="explore-btn" onclick="openMenu()">Explore</a>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════
+     ABOUT PAGE
+══════════════════════════════ -->
+<section id="about" class="page">
+  <button class="back-btn" onclick="navigate('home')"><i class="fas fa-arrow-left"></i> Back</button>
+
+  <div class="page-header">
+    <h2>Biography</h2>
+    <p>The Journey of Ali Jita</p>
+  </div>
+
+  <div class="about-grid">
+    <!-- Sidebar Profile Card -->
+    <aside class="about-sidebar">
+      <div class="profile-card">
+        <div class="profile-img-wrap">
+          <img src="images/ali jita with jacket.jpg" alt="Ali Isah Jita" />
+        </div>
+        <h3>Ali Isah Jita</h3>
+        <p>Musician &amp; Singer</p>
+        
+        <div class="profile-meta-list">
+          <div class="profile-meta-item">
+            <span class="profile-meta-label">Born</span>
+            <span class="profile-meta-value">15 July 1983 (Age 42)<br>Kano State, Nigeria</span>
+          </div>
+          <div class="profile-meta-item">
+            <span class="profile-meta-label">Education</span>
+            <span class="profile-meta-value">Public Administration &amp; Computer Science</span>
+          </div>
+          <div class="profile-meta-item">
+            <span class="profile-meta-label">Occupations</span>
+            <span class="profile-meta-value">Singer, Songwriter, Producer, Director</span>
+          </div>
+          <div class="profile-meta-item">
+            <span class="profile-meta-label">Style</span>
+            <span class="profile-meta-value">Ingausa (Hausa / English Fusion)</span>
+          </div>
+          <div class="profile-meta-item">
+            <span class="profile-meta-label">Years Active</span>
+            <span class="profile-meta-value">2006 – Present</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="about-content">
+      
+      <!-- Introduction & Early Life Section -->
+      <section class="about-section">
+        <h3>Introduction &amp; Early Life</h3>
+        <p>
+          Ali Isah Jita, professionally known as <strong>Ali Jita</strong>, is a prominent Nigerian singer, songwriter, and musician. Born on July 15, 1983, in Gyadi Gyadi, Kano State, Ali Jita has risen to become one of the defining voices of modern Hausa music, bridging traditional rhythms with contemporary global sounds.
+        </p>
+        <p>
+          He was raised in the Shagari Quarters of Gyadi Gyadi. As a young boy, his father moved his family frequently due to his business, moving from Kano to Lagos, and later to Abuja. These travels exposed Ali to diverse cultural perspectives and languages, which later shaped his music.
+        </p>
+        
+        <!-- Inline guitar-origin image row -->
+        <div class="bio-inline-image-row">
+          <div class="bio-inline-img">
+            <img src="images/ali jita with guiter.jpg" alt="Ali Jita with Guitar" />
+          </div>
+          <div class="bio-inline-text">
+            <div class="bio-quote">
+              "Ali Jita derived his stage title 'Jita' from the Guitar, reflecting his absolute devotion and passion for the stringed instrument."
+            </div>
+            <p>
+              His love for string instruments, particularly the acoustic guitar, was so profound that it earned him the lifelong moniker "Jita".
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education Section -->
+      <section class="about-section">
+        <h3>Education</h3>
+        <p>
+          Ali Jita started his nursery and elementary education in Kano's Shagari Quarters. He then moved to Lagos, completing his primary and junior secondary education at Bonikam Barracks, Victoria Island. His senior secondary education was completed in Abuja.
+        </p>
+        <p>
+          Following high school, Ali Jita returned to Kano to pursue higher education at the Federal College of Education, Kano, where he successfully obtained a National Diploma in Public Administration. To keep pace with the digital era, he also studied Computer Science at the Intersystem ICT School, earning a Diploma in Computer Management.
+        </p>
+      </section>
+
+      <!-- Career Section -->
+      <section class="about-section">
+        <h3>Musical Career &amp; Ingausa Style</h3>
+        <p>
+          Since launching his professional career in 2006, Ali Jita has become a cornerstone of the Kannywood film industry. Most of his songs have been featured in major films, with his albums achieving commercial success across Northern Nigeria and neighboring West African Hausa-speaking regions.
+        </p>
+        
+        <!-- Inline babbar riga image row -->
+        <div class="bio-inline-image-row reverse">
+          <div class="bio-inline-img">
+            <img src="images/ali jita white babbar riga.jpg" alt="Ali Jita in Traditional Attire" />
+          </div>
+          <div class="bio-inline-text">
+            <p>
+              Ali Jita pioneered the unique <strong>Ingausa</strong> musical style—a modern hybrid blending Hausa and English lyrics. This style helped push Northern Nigerian music into mainstream pop culture and made it accessible to listeners beyond the region.
+            </p>
+            <p>
+              He frequently collaborates with heavyweights like Nazifi Asnanic, Fati Niger, Naziru M Ahmad, and Umar M Shareef (co-producing the hit song "Mama").
+            </p>
+          </div>
+        </div>
+        
+        <p>
+          In 2018, his hit single "Love" was named the second-best Hausa song of the year by BBC Hausa. In 2019, he produced official videos for "Arewa Angel" starring Kannywood actress Rahama Sadau, and "Love" with Hadiza Gabon. Ali Jita remains highly active, hosting grand Sallah concerts, weddings, and festivals across Africa.
+        </p>
+      </section>
+
+      <!-- Performances & Moments Collage -->
+      <section class="about-section about-collage-section">
+        <h3>Gallery &amp; Life Moments</h3>
+        <p>
+          A glimpse into the performances, video shoots, and traditional styles of the Voice of Arewa.
+        </p>
+        
+        <div class="collage-grid">
+          <div class="collage-item c-span-2 r-span-2">
+            <img src="images/ali jita performing.jpg" alt="Ali Jita Performing Live" />
+          </div>
+          <div class="collage-item">
+            <img src="images/ali jita in jallabiya.jpg" alt="Ali Jita in Jallabiya" />
+          </div>
+          <div class="collage-item">
+            <img src="images/ali jita siting on set.jpg" alt="Ali Jita on Set" />
+          </div>
+          <div class="collage-item c-span-2">
+            <img src="images/ali jita performing 2.jpg" alt="Ali Jita Stage Show" />
+          </div>
+          <div class="collage-item">
+            <img src="images/SnapInsta.to_472557409_18488750158016563_3424906857564883531_n.jpg" alt="Ali Jita portrait" />
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     MUSIC PAGE
+══════════════════════════════ -->
+<section id="music" class="page">
+  <button class="back-btn" onclick="navigate('home')"><i class="fas fa-arrow-left"></i> Back</button>
+
+  <div class="page-header">
+    <h2>Music</h2>
+    <p>Stream on your favourite platform</p>
+  </div>
+
+  <div class="streaming-grid">
+    <a class="stream-card" href="https://open.spotify.com/search/Ali%20Jita" target="_blank">
+      <i class="fab fa-spotify"></i>
+      <span>Spotify</span>
+    </a>
+    <a class="stream-card" href="https://music.apple.com/search?term=ali+jita" target="_blank">
+      <i class="fab fa-apple"></i>
+      <span>Apple Music</span>
+    </a>
+    <a class="stream-card" href="https://www.boomplaymusic.com/share/music/artists/11217" target="_blank">
+      <i class="fas fa-music"></i>
+      <span>Boomplay</span>
+    </a>
+    <a class="stream-card" href="https://audiomack.com/ali-jita" target="_blank">
+      <i class="fas fa-headphones"></i>
+      <span>Audiomack</span>
+    </a>
+    <a class="stream-card" href="https://youtube.com/@alijita" target="_blank">
+      <i class="fab fa-youtube"></i>
+      <span>YouTube</span>
+    </a>
+    <a class="stream-card" href="https://soundcloud.com/search?q=ali+jita" target="_blank">
+      <i class="fab fa-soundcloud"></i>
+      <span>SoundCloud</span>
+    </a>
+  </div>
+
+  <div class="discography-section">
+    <h3>Selected Discography</h3>
+    <div class="album-list">
+      <div class="album-row">
+        <span class="album-name">Hubbi Aisha</span>
+        <span>Single</span>
+        <span class="album-year">2025</span>
+      </div>
+      <div class="album-row">
+        <span class="album-name">Uwargida</span>
+        <span>Single</span>
+        <span class="album-year">2025</span>
+      </div>
+      <div class="album-row">
+        <span class="album-name">Sautin Arewa</span>
+        <span>Album</span>
+        <span class="album-year">2025</span>
+      </div>
+      <div class="album-row">
+        <span class="album-name">Sadaki</span>
+        <span>Album</span>
+        <span class="album-year">2024</span>
+      </div>
+      <div class="album-row">
+        <span class="album-name">Jita</span>
+        <span>Album</span>
+        <span class="album-year">2020</span>
+      </div>
+      <div class="album-row">
+        <span class="album-name">Love</span>
+        <span>Album</span>
+        <span class="album-year">2018</span>
+      </div>
+      <div class="album-row">
+        <span class="album-name">Labarin Duniya</span>
+        <span>Album</span>
+        <span class="album-year">2015</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     CONTACT PAGE
+══════════════════════════════ -->
+<section id="contact" class="page">
+  <button class="back-btn" onclick="navigate('home')"><i class="fas fa-arrow-left"></i> Back</button>
+
+  <div class="page-header">
+    <h2>Contact</h2>
+    <p>Bookings &amp; Enquiries</p>
+  </div>
+
+  <div class="contact-wrap">
+    <p class="contact-intro">
+      For bookings, collaborations, media enquiries,<br />
+      or to send a message to Ali Jita's team.
+    </p>
+
+    <div id="contact-form">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="f-name" placeholder="Your name" />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="f-email" placeholder="your@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <select id="f-subject">
+          <option value="">— Select —</option>
+          <option value="booking">Concert / Event Booking</option>
+          <option value="collab">Collaboration</option>
+          <option value="media">Media / Press</option>
+          <option value="fan">Fan Message</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="f-message" placeholder="Write your message here…"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Send Message</button>
+    </div>
+
+    <div class="form-success" id="form-success">
+      <i class="fas fa-check-circle"></i>
+      <p>Your message has been sent.<br />The team will be in touch shortly.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* ── Cursor ── */
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animCursor() {
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+  document.querySelectorAll('a, button, .stream-card, .collage-item, .nav-toggle-btn').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '24px'; cursor.style.height = '24px';
+      ring.style.width = '60px'; ring.style.height = '60px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '14px'; cursor.style.height = '14px';
+      ring.style.width = '40px'; ring.style.height = '40px';
+    });
+  });
+
+  /* ── Page Navigation ── */
+  function navigate(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const activePage = document.getElementById(id);
+    activePage.classList.add('active');
+    activePage.scrollTop = 0;
+
+    // Toggle header style based on page to clear back button
+    const header = document.querySelector('.global-header');
+    if (header) {
+      if (id === 'home') {
+        header.classList.remove('inner-page');
+      } else {
+        header.classList.add('inner-page');
+      }
+    }
+  }
+
+  /* ── Menu ── */
+  function openMenu() { document.getElementById('menu-overlay').classList.add('open'); }
+  function closeMenu() { document.getElementById('menu-overlay').classList.remove('open'); }
+
+  /* ── Hero load animation & Slideshow ── */
+  window.addEventListener('load', () => {
+    document.getElementById('hero-title').classList.add('visible');
+    
+    // Start background slideshow
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.hero-slideshow .slide');
+    function nextSlide() {
+      if (slides.length === 0) return;
+      slides[currentSlide].classList.remove('active');
+      slides[currentSlide].style.transform = 'scale(1.05)';
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+      slides[currentSlide].style.transform = 'scale(1)';
+    }
+    if (slides.length > 1) {
+      setInterval(nextSlide, 5000);
+    }
+  });
+
+  /* ── Contact form ── */
+  function submitForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const msg = document.getElementById('f-message').value.trim();
+    if (!name || !email || !msg) { alert('Please fill in name, email and message.'); return; }
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+</script>
+</body>
+</html>
